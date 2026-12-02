@@ -1,4 +1,6 @@
+
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { ServiceWorkerRegister } from "@/components/shared/service-worker-register";
@@ -66,7 +68,22 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className={`${jakarta.variable} h-full antialiased`} suppressHydrationWarning>
+    <html
+      lang="id"
+      className={`${jakarta.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Google AdSense */}
+        <Script
+          id="google-adsense"
+          async
+          strategy="afterInteractive"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4910251245800972"
+          crossOrigin="anonymous"
+        />
+      </head>
+
       <body className="flex min-h-full flex-col bg-surface-secondary text-ink">
         <a
           href="#main-content"
@@ -74,14 +91,15 @@ export default function RootLayout({
         >
           Lewati ke konten utama
         </a>
+
         <script
-          // Terapkan tema tersimpan sebelum paint untuk mencegah kedipan (FOUC).
-          // Class "js" membuka gate reveal-animations (fallback aman bila JS mati).
           dangerouslySetInnerHTML={{
             __html: `(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("rk-theme")||"system";var d=t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);}catch(e){}})();`,
           }}
         />
+
         {children}
+
         <ServiceWorkerRegister />
       </body>
     </html>
