@@ -7,12 +7,14 @@ const isDev = process.env.NODE_ENV === "development";
 
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  // Izinkan Google AdSense & Funding Choices agar script verifikasi dan iklan tidak diblokir CSP.
+  `script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://ep2.adtrafficquality.google https://www.googletagservices.com https://fundingchoicesmessages.google.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  // Avatar bisa berasal dari Supabase Storage atau profil Google (OAuth).
-  "img-src 'self' data: blob: https://*.supabase.co https://lh3.googleusercontent.com",
+  // Avatar bisa berasal dari Supabase Storage/Google OAuth, dan aset kreatif dari AdSense.
+  "img-src 'self' data: blob: https://*.supabase.co https://lh3.googleusercontent.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://ep1.adtrafficquality.google https://*.gstatic.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com",
+  "frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://ep2.adtrafficquality.google https://www.google.com https://fundingchoicesmessages.google.com",
   "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",

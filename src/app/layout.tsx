@@ -1,6 +1,4 @@
-
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { ServiceWorkerRegister } from "@/components/shared/service-worker-register";
@@ -62,6 +60,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  other: {
+    "google-adsense-account": "ca-pub-4910251245800972",
+  },
 };
 
 export default function RootLayout({
@@ -75,10 +76,8 @@ export default function RootLayout({
     >
       <head>
         {/* Google AdSense */}
-        <Script
-          id="google-adsense"
+        <script
           async
-          strategy="afterInteractive"
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4910251245800972"
           crossOrigin="anonymous"
         />
